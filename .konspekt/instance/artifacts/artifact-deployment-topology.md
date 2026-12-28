@@ -42,6 +42,10 @@ them, who reads them, and when. Diagram: `docs/resources/code-tracer-topology.sv
 > optional intake screen ahead of quarantine, and Fulcio is hosted by the Linux
 > Foundation, which removes it from the UNDECIDED list.
 
+> **Amendment 2026-12-27 (`noteworthy-bank-record-stores`, proposed).** §5
+> settles the verdict store as a file tree and the ledger store as Postgres with a
+> daily hash export.
+
 **Every store named here must be physically real** — a file at a path in a named
 repository, an object in a bucket, a table in a database, or a running third-party
 service. Where the realization is not yet chosen, it is marked **UNDECIDED**
@@ -150,10 +154,10 @@ schedule — including, for an air-gapped estate, well ahead of it.
 | **Rebuild workspace** | the bank's existing CI, plus a local mirror of the pinned source and toolchain where the estate is air-gapped | transient per package; its only durable output is the bank's own L8, which seals into the envelope. **UNDECIDED**: mirror scope and retention (§7) |
 | **Trust material store** | a **directory on disk under configuration management**, refreshed on a schedule — not a service | `tuf/` snapshot, `fulcio/` roots, `checkpoints/`, `schema/`, `policy/` |
 | **Gate runner** | a CI job or container invoking `in-toto-verify` then Witness/OPA; stateless | reads one envelope and the core it names, and nothing else |
-| **Verdict store** | content-addressed files (`verdicts/{sha256}.json`) in object storage or an OCI artifact. **UNDECIDED** — file tree is simpler; OCI keeps one storage technology | immutable |
+| **Verdict store** | content-addressed files (`verdicts/{sha256}.json`) in object storage with write-once retention (`noteworthy-bank-record-stores`) | immutable |
 | **CI executor** | the bank's existing CI (Jenkins/GitLab/GHA runner) running ④ | writes L9 — unpublished by default, disclosable on demand |
 | **Golden repo** | the bank's existing repository manager — Nexus/Artifactory, ecosystem-native (Maven repo for jars, npm registry for packages) | the one path to consumption |
-| **Ledger store** | **UNDECIDED between** (a) append-only JSON lines in git or object storage, hash-chained by content; (b) a Postgres table with a `prev_hash` column plus projection tables. (a) is more faithful to the append-only discipline; (b) is what an operations team will actually want | events are durable; rows and pointers are projections |
+| **Ledger store** | a Postgres table with a `prev_hash` column plus projection tables; the latest hash per `lineKey` is exported daily to write-once storage (`noteworthy-bank-record-stores`) | events are durable; rows and pointers are projections |
 | **CMDB** | the bank's existing system (ServiceNow or equivalent) | read-only to us |
 | **Console** | a web app plus API over the projections | writes nothing durable |
 
@@ -200,7 +204,6 @@ sits beside it rather than replacing it.
 - **Core mirroring and retention** — where a bank keeps the cores it has
   admitted against, and what it does when a core named by a standing verdict is
   no longer served by the issuer (`artifact-evidence-bundle` §7).
-- **Verdict store**, **ledger store** — marked UNDECIDED above.
 - **Fulcio instance** — the Linux Foundation hosts it; public or dedicated is open.
 - **Index/log reconciliation** — something must periodically replay Rekor and
   confirm the index is complete. Whose job, and how often.

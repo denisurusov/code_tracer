@@ -213,3 +213,6 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-notes-repoproducts-topology | notes | noteworthy:noteworthy-repository-products | artifact:artifact-deployment-topology | |
 | e-rel-repoproducts-interop | relates | noteworthy:noteworthy-repository-products | noteworthy:noteworthy-interop-stance | 0.95 |
 | e-rel-repoproducts-bundleformat | relates | noteworthy:noteworthy-repository-products | noteworthy:noteworthy-bundle-format | 0.85 |
+| e-prod-gate-recordstores | produces | node:goal-admission-gate | noteworthy:noteworthy-bank-record-stores | |
+| e-notes-recordstores-topology | notes | noteworthy:noteworthy-bank-record-stores | artifact:artifact-deployment-topology | |
+| e-rel-recordstores-ledger | relates | noteworthy:noteworthy-bank-record-stores | noteworthy:noteworthy-ledger-substrate | 0.95 |
