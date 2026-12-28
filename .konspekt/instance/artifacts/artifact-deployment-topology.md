@@ -7,14 +7,14 @@ review: accepted
 summary:
   origin: machine
   pinned: true
-  updatedAt: 2026-07-30T00:00:00Z
+  updatedAt: 2026-12-27T00:00:00Z
 provenance:
   conversationId: konspekt-architecture-tooling
   sourceRef: a587d0575d65f1fb3c3ef862c269af41ea2e94df
   contentHash: a587d0575d65f1fb3c3ef862c269af41ea2e94df
   timestamp: 2026-07-21T21:00:00Z
 createdAt: 2026-07-21T21:00:00Z
-updatedAt: 2026-07-30T00:00:00Z
+updatedAt: 2026-12-27T00:00:00Z
 ```
 # code_tracer — Physical topology
 
@@ -36,6 +36,11 @@ them, who reads them, and when. Diagram: `docs/resources/code-tracer-topology.sv
 > makes the pinned source and toolchain part of what the consumer side must be
 > able to reach — and, for an air-gapped estate, mirror in advance. Diagram
 > pointers follow the 2026-07-30 directory rename.
+
+> **Amendment 2026-12-27 (`noteworthy-repository-products`).** Nexus and
+> Artifactory are interchangeable at every repository position, §5 gains an
+> optional intake screen ahead of quarantine, and Fulcio is hosted by the Linux
+> Foundation, which removes it from the UNDECIDED list.
 
 **Every store named here must be physically real** — a file at a path in a named
 repository, an object in a bucket, a table in a database, or a running third-party
@@ -98,8 +103,8 @@ Anchor strength is not uniform — npm and PyPI permit deletion, so those need a
 | **Evidence-core store** | **not a separate service.** One canonical JSON file per seal at `cores/{contractId}/v{N}/{seq}.json`, RFC 8785 + trailing LF, listing each element's `sha256` and locator — including the **rebuild references** (source, transformation, toolchain), which are locators plus digests rather than embedded bytes. `coreDigest = sha256(file)`, frozen by a Rekor entry; the git blob SHA is a locator and nothing keys on it (`noteworthy-core-manifest`, `noteworthy-adoption-rebuild`) | file + log entry |
 | **TUF metadata** | **static files over HTTPS** — object storage + CDN (S3/GCS/R2). TUF is inherently a file tree, not a service | `root.json`, `timestamp.json`, `snapshot.json`, `targets.json`, `delegations/{bank}.json` |
 | **Rekor** | a **FINOS-operated Rekor server** — which means Trillian plus a backing SQL database, an availability commitment, and a key custody obligation. Not a small operational undertaking | append-only Merkle log |
-| **Fulcio / CA** | either the public Sigstore Fulcio, or a FINOS-operated instance. **UNDECIDED** — public is simpler; a private CA fits embargo handling | X.509 chain |
-| **Artifact store** | the ecosystem-native repository for the purl type. Artifact bytes are **never duplicated** into OCI | native repo |
+| **Fulcio / CA** | hosted by the **Linux Foundation** (`noteworthy-repository-products`). Whether that is the public Sigstore instance or a dedicated one is open, and bears on embargo handling | X.509 chain |
+| **Artifact store** | the ecosystem-native repository for the purl type, on Nexus or Artifactory. Artifact bytes are **never duplicated** into OCI | native repo |
 | **Attestation store + index** | attestations as OCI blobs / Archivista, plus the **digest → attestation index**. The index is **untrusted** — a lookup, never evidence — and rebuildable by replaying Rekor (`noteworthy-attestation-index`) | OCI blobs + index |
 | Provider build infra, recipe repo | provider's own CI and git | not ours |
 | Signatory rebuild infra × n | each signatory's own CI — mostly peer on-prem | not ours; harness must be distributable (§7) |
@@ -139,8 +144,9 @@ schedule — including, for an air-gapped estate, well ahead of it.
 
 | Store | Physically | Notes |
 |---|---|---|
-| **Quarantine registry** | a separate repository in the bank's existing Artifactory/Harbor, or a distinct namespace | **exactly one reader — the gate.** A control, not a convenience: any other reader means an app team can consume an unadmitted artifact |
-| **OCI bundle store** | the bank's OCI registry (Harbor/Artifactory/zot) | immutable; holds the mirrored **cores** and this bank's **envelopes**. Blob sharing is why one core and one trust-root snapshot are stored once and referenced by every envelope over them |
+| **Intake screen** (optional) | Sonatype Repository Firewall or JFrog Curation, where the bank already runs one | sits between the alliance artifact store and quarantine. May block early; no admission rule reads its result (`noteworthy-repository-products`) |
+| **Quarantine registry** | a separate repository in the bank's existing Nexus/Artifactory/Harbor, or a distinct namespace | **exactly one reader — the gate.** A control, not a convenience: any other reader means an app team can consume an unadmitted artifact |
+| **OCI bundle store** | the bank's OCI registry (Nexus ≥ 3.94.0/Artifactory/Harbor/zot); must implement the OCI 1.1 Referrers API | immutable; holds the mirrored **cores** and this bank's **envelopes**. Blob sharing is why one core and one trust-root snapshot are stored once and referenced by every envelope over them |
 | **Rebuild workspace** | the bank's existing CI, plus a local mirror of the pinned source and toolchain where the estate is air-gapped | transient per package; its only durable output is the bank's own L8, which seals into the envelope. **UNDECIDED**: mirror scope and retention (§7) |
 | **Trust material store** | a **directory on disk under configuration management**, refreshed on a schedule — not a service | `tuf/` snapshot, `fulcio/` roots, `checkpoints/`, `schema/`, `policy/` |
 | **Gate runner** | a CI job or container invoking `in-toto-verify` then Witness/OPA; stateless | reads one envelope and the core it names, and nothing else |
@@ -194,7 +200,8 @@ sits beside it rather than replacing it.
 - **Core mirroring and retention** — where a bank keeps the cores it has
   admitted against, and what it does when a core named by a standing verdict is
   no longer served by the issuer (`artifact-evidence-bundle` §7).
-- **Fulcio siting**, **verdict store**, **ledger store** — marked UNDECIDED above.
+- **Verdict store**, **ledger store** — marked UNDECIDED above.
+- **Fulcio instance** — the Linux Foundation hosts it; public or dedicated is open.
 - **Index/log reconciliation** — something must periodically replay Rekor and
   confirm the index is complete. Whose job, and how often.
 

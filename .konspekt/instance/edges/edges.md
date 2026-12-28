@@ -209,3 +209,7 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-notes-failvote-contractlc | notes | noteworthy:noteworthy-failure-vote | artifact:artifact-contract-lifecycle | |
 | e-rel-failvote-signerverify | relates | noteworthy:noteworthy-failure-vote | noteworthy:noteworthy-signer-verification | 0.9 |
 | e-rel-failvote-conformance | relates | noteworthy:noteworthy-failure-vote | noteworthy:noteworthy-conformance-binary | 0.85 |
+| e-prod-gate-repoproducts | produces | node:goal-admission-gate | noteworthy:noteworthy-repository-products | |
+| e-notes-repoproducts-topology | notes | noteworthy:noteworthy-repository-products | artifact:artifact-deployment-topology | |
+| e-rel-repoproducts-interop | relates | noteworthy:noteworthy-repository-products | noteworthy:noteworthy-interop-stance | 0.95 |
+| e-rel-repoproducts-bundleformat | relates | noteworthy:noteworthy-repository-products | noteworthy:noteworthy-bundle-format | 0.85 |
