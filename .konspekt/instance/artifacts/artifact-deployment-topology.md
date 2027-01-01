@@ -10,9 +10,12 @@ summary:
   updatedAt: 2026-07-30T00:00:00Z
 provenance:
   conversationId: konspekt-architecture-tooling
-  sourceRef: a587d0575d65f1fb3c3ef862c269af41ea2e94df
-  contentHash: a587d0575d65f1fb3c3ef862c269af41ea2e94df
+  sourceRef: ni:///sha-256;f2oUPc27H0k8kGtIkbrLkjliV-DbQuVSNPpJa1kG-0E
   timestamp: 2026-07-21T21:00:00Z
+  deprecated:
+    migratedAt: 2027-01-01T22:55:18Z
+    sourceRef: a587d0575d65f1fb3c3ef862c269af41ea2e94df
+    contentHash: a587d0575d65f1fb3c3ef862c269af41ea2e94df
 createdAt: 2026-07-21T21:00:00Z
 updatedAt: 2026-07-30T00:00:00Z
 ```

@@ -10,9 +10,12 @@ summary:
   updatedAt: 2026-07-27T00:00:00Z
 provenance:
   conversationId: konspekt-lifecycle-terminology
-  sourceRef: 211cfdf6564f021b5d599490b1c50d472e58487d
-  contentHash: 211cfdf6564f021b5d599490b1c50d472e58487d
+  sourceRef: ni:///sha-256;AkzeN6v7lPN8GlSHYWeNbK9i_J7I6WGFe0bGge53LOs
   timestamp: 2026-07-26T14:00:00Z
+  deprecated:
+    migratedAt: 2027-01-01T22:55:18Z
+    sourceRef: 211cfdf6564f021b5d599490b1c50d472e58487d
+    contentHash: 211cfdf6564f021b5d599490b1c50d472e58487d
 createdAt: 2026-07-26T14:00:00Z
 updatedAt: 2026-07-27T00:00:00Z
 ```

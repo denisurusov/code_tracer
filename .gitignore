@@ -1,0 +1,5 @@
+# konspekt: generated views (not part of the record)
+.konspekt/konspektor.html
+
+# konspekt: per-session binding markers written by the claude-code hooks
+.claude/.binding/

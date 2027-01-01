@@ -1,0 +1,7 @@
+# konspekt instance markdown is content-addressed over its LF bytes; pin it to
+# LF so a Windows checkout cannot change the bytes a reference names.
+.konspekt/instance/**/*.md text eol=lf
+
+# The konspekt hook scripts run under bash; a CRLF checkout makes
+# `set -o pipefail` fail and the binding hook fail open.
+/.claude/hooks/** text eol=lf

@@ -8,6 +8,20 @@ summary:
   origin: human
   pinned: true
   updatedAt: 2026-07-17T16:45:00Z
+binding: required
+basis: proposed
+references: ni
+store:
+  kind: git
+  ref: main
+  resolve:
+    source: https://github.com/denisurusov/code_tracer/blob/{ref}/.konspekt/instance/sources/sha-256/{hex}.md
+    command: https://github.com/denisurusov/code_tracer/blob/{ref}/.konspekt/instance/commands/sha-256/{hex}.md
+    entity: https://github.com/denisurusov/code_tracer/blob/{ref}/.konspekt/instance/{path}
+    edges: https://github.com/denisurusov/code_tracer/blob/{ref}/.konspekt/instance/edges/edges.md
+    checkpoints: https://github.com/denisurusov/code_tracer/blob/{ref}/.konspekt/instance/checkpoints/checkpoints.md
+locators:
+  allow: []
 createdAt: 2026-07-17T13:46:20Z
 updatedAt: 2026-07-17T16:45:00Z
 ```

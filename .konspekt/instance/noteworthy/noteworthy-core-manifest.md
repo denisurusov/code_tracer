@@ -10,9 +10,12 @@ summary:
   updatedAt: 2026-07-26T18:30:00Z
 provenance:
   conversationId: konspekt-osera-member-deck
-  sourceRef: 4c033a33595c2cf803123955559edfbeb6585d05
-  contentHash: 4c033a33595c2cf803123955559edfbeb6585d05
+  sourceRef: ni:///sha-256;W2YDcv3f5IDReGj15ngCdaFIv7cgPg8AmyN3Kkhk-pA
   timestamp: 2026-07-25T00:00:00Z
+  deprecated:
+    migratedAt: 2027-01-01T22:55:18Z
+    sourceRef: 4c033a33595c2cf803123955559edfbeb6585d05
+    contentHash: 4c033a33595c2cf803123955559edfbeb6585d05
 createdAt: 2026-07-25T00:00:00Z
 updatedAt: 2026-07-26T18:30:00Z
 ```
