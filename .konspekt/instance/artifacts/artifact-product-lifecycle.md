@@ -10,9 +10,12 @@ summary:
   updatedAt: 2026-07-31T00:00:00Z
 provenance:
   conversationId: konspekt-architecture-draft
-  sourceRef: 37d8d29a487a1e1e02ec3995be23d7d422179fab
-  contentHash: 37d8d29a487a1e1e02ec3995be23d7d422179fab
+  sourceRef: ni:///sha-256;2YdrTXEPYgAWEPr0hXFxEAFAvihzrrFWfEFytv_CLhs
   timestamp: 2026-07-17T17:15:00Z
+  deprecated:
+    migratedAt: 2027-01-01T22:55:18Z
+    sourceRef: 37d8d29a487a1e1e02ec3995be23d7d422179fab
+    contentHash: 37d8d29a487a1e1e02ec3995be23d7d422179fab
 createdAt: 2026-07-17T17:15:00Z
 updatedAt: 2026-07-31T00:00:00Z
 ```

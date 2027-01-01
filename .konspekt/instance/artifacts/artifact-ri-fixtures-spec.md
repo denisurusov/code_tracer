@@ -10,9 +10,12 @@ summary:
   updatedAt: 2026-07-30T00:00:00Z
 provenance:
   conversationId: konspekt-ri-scoping
-  sourceRef: dadaff950befab61c9a7d73ec19d1500c7c0c65a
-  contentHash: dadaff950befab61c9a7d73ec19d1500c7c0c65a
+  sourceRef: ni:///sha-256;9ZQ8-UdHObqDzNZPqUE7QjlWDHyrf2RKv6RsHruhNt8
   timestamp: 2026-07-21T22:30:00Z
+  deprecated:
+    migratedAt: 2027-01-01T22:55:18Z
+    sourceRef: dadaff950befab61c9a7d73ec19d1500c7c0c65a
+    contentHash: dadaff950befab61c9a7d73ec19d1500c7c0c65a
 createdAt: 2026-07-17T21:00:00Z
 updatedAt: 2026-07-30T00:00:00Z
 ```
