@@ -10,6 +10,16 @@
             "statusMessage": "Loading mandatory skills..."
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/kit-upgrade.sh\"",
+            "timeout": 90,
+            "statusMessage": "Checking for konspekt kit updates..."
+          }
+        ]
       }
     ],
     "PreToolUse": [
