@@ -1,0 +1,46 @@
+{
+  "upstream": "https://github.com/finos-labs/konspekt",
+  "channel": "main",
+  "mode": "apply",
+  "commit": "6d25ae94f2a05db2751efda508f27ce4bf04f2e9",
+  "components": [
+    "claude-code",
+    "conformance",
+    "notify"
+  ],
+  "files": {
+    ".claude/hooks/load-mandatory-skills.sh": "6c271c2490150568d2534cc30067bd6f05045dd6c6dd3df4a766f7f57ce1388f",
+    ".claude/hooks/require-binding.sh": "b3e7fd5df900fab92086fa5e185aa24e559f6042dfbe09b90aae905c52a0a76e",
+    ".claude/hooks/require-bound-push.sh": "17e417be43fe882811245789765267536f20a50c195706ef172f85723005c3de",
+    ".claude/hooks/kit-upgrade.sh": "1c46a305a241ab0528f06488e47ab7cf82628c8f47d0bd52c32de1536ff3efa5",
+    ".claude/skills/claude-mandatory-read/SKILL.md": "a718389fb05a1e95c9c92d57969cf7ccb655f181a4ab96623a495f36d1f9a239",
+    ".claude/skills/claude-precise-engineering-diction/SKILL.md": "9eedff48d7f361ca180f3380d3dc99a062b20c7d0df68e328b49fe4246d71282",
+    ".claude/skills/empirical-epistemology/SKILL.md": "cabb047649b60beb2d32a464ddd224819466456b9d22d7238f5e807c0fa939a3",
+    ".claude/skills/konspekt-atom-readiness/SKILL.md": "6f85fe6403688e7a9548723382833ed9bc85ed3ff57b75bf6800e993f14cfd49",
+    ".claude/skills/ontology-perspective-discipline/SKILL.md": "817db9d374e97cb9750084d64d21640d93450123ec608781c12cc777912470e0",
+    ".claude/skills/project-agent-common/SKILL.md": "7b2d231bf6a5b008fa961ef8340e3e39f857e8538fec00d041bee41e51cdad22",
+    ".claude/skills/proof-ledger-maintenance/SKILL.md": "30fc3efd685eb321f3803ea9432b629348d6844a845e4b74e3730896c870112d",
+    ".claude/skills/documentation-maintenance/SKILL.md": "8620cbf857796371eab5014bd9b2ddec058e4b239748dc1bda8b7a9af641e343",
+    ".claude/skills/documentation-compaction/SKILL.md": "09f82a91bc7fb7de66e7fd3d797b680f76f11c00636f4e3fae0c33177b0202be",
+    ".claude/skills/documentation-index-curation/SKILL.md": "6521ce848e06940785b6ab50a73ce59eb2d974bc8e4245149287878f31edfb34",
+    ".claude/skills/documentation-test-repair/SKILL.md": "ca17068d9428848164f22510a7f837c6cc8ad738c730343762401c7a15902eb0",
+    ".claude/skills/code-commentary-maintenance/SKILL.md": "067059515f26f9ebfbf18992dfd7e1547bc96f76cd03a9d8f1888b9742b27311",
+    ".konspekt/lib/conformance.mjs": "18a0acc1e8b41ffb844b3a8c90edcfb12a54ddc498b11ff4585e6ff47bbcdc3b",
+    ".konspekt/lib/validate.mjs": "871f4f19ee10e70dd7f59f0668be50a601d885f6dbfef6f063ea2e84d2090e05",
+    ".konspekt/lib/load-personas.mjs": "ac1c446690c50e8e5c7a003399213be6e550f1ecd261fe6a8f63df0a02a902ba",
+    ".konspekt/lib/locator-reach.mjs": "6ef6cc47fcc5f729c2ee5cc9685b46d1db5dd41e86e0347be996d49b2b8aa217",
+    ".konspekt/lib/authority.mjs": "0a4684709d5892749f02b8ce5b9fe14ef23620eb808f28f8041542075e19c431",
+    ".konspekt/lib/binding-audit.mjs": "db06ef91af2c5b58e83259691e256a42ec3625072ceb3220c9f27afe031bebc3",
+    ".konspekt/lib/review-units.mjs": "f3bbe6f82b7316e3fd1a9cc07a7a1af0e75998b0f67b8d843bf8b098c3bdd33f",
+    ".konspekt/lib/kit-upgrade.mjs": "145a2784dc220cf9b9755ea8ce85d157efcba0f6d8d2ff417fc187d354d40137",
+    ".githooks/pre-push": "93ed8745d6dde34678e9d38aa85bd9297bf6b7ef972a4114099a6eda6a36a849",
+    ".github/workflows/konspekt-binding-audit.yml": "8d0165a06d2412096406aa40a987fb0ac4d9e776920d5e8c7d3a8a8a0cf013e7",
+    ".github/workflows/konspekt-conformance.yml": "b494392ba90e7520ce3fe3a1253702ee175972bb2f2c958180e22780d5c37c07",
+    ".konspekt/lib/konspekt-notify.mjs": "2424e94c3c23d14d9af1cfa5d77a753f6304eaf71158c822b59dfa0b4dd5001b",
+    ".github/workflows/konspekt-notify.yml": "acfdbf5377caf27cd49cac8e7e1d03b2764dc306a4b73eea5af715e587ce33b6"
+  },
+  "templates": {
+    "OPERATING.md": "0b65db1792691177a2d97a23643e3522072de01a126362af8ade77f7b1165521",
+    "AGENTS-stanza.md": "03594d79c7dc72dba1c8ca7910402f4cbc9c154055162947ebe04c414efe8fe6"
+  }
+}
