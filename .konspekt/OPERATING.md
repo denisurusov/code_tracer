@@ -118,7 +118,10 @@ by the `conformance` component.
   by the conformance component; each clone enables it once with
   `git config core.hooksPath .githooks`) and, in Claude Code,
   `.claude/hooks/require-bound-push.sh` (installed by the claude-code
-  component).
+  component). When a push lands bound commits on the default branch outside a
+  pull request, both hooks allow it and warn that the review-unit log will lack
+  those commits' `direct` rows until `.konspekt/lib/review-units.mjs` is rerun
+  after the push.
 - **Exemptions.** A commit that is not graph-bound work is listed by SHA in the
   `allow` array of `.konspekt/binding-audit.json`
   (`{"baseline": "<sha>", "allow": ["<sha>"]}`); `baseline` moves the start of
@@ -151,6 +154,10 @@ node .konspekt/lib/review-units.mjs --report  # print entity -> pull requests
 - **Merge-commit merges.** `--check` passes, and lists the row, when a row is
   still `open` and its pull request has since merged with a merge commit. The next
   regeneration updates the row.
+- **Direct pushes.** A bound commit pushed to the default branch outside any
+  pull request gets a `direct` row, which the tool derives from the default
+  branch after the push, so the push cannot carry it. `--check` passes, and
+  lists the commit, when the log lacks only such rows. Regenerate after the push.
 - **Squash and rebase merges.** The merge writes new commits to the default
   branch. Each row records the `landed` commit that carries the bound commit's
   change, and the binding audit counts a `landed` commit as bound. Until the log
